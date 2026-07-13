@@ -11,9 +11,21 @@ function addTodo() {
     }
 
     const listItem = document.createElement("li");
-    listItem.textContent = taskText;
+    const taskSpan = document.createElement("span");
+    const deleteButton = document.createElement("button");
 
+    taskSpan.textContent = taskText;
+    deleteButton.textContent = "O‘chirish";
+    deleteButton.classList.add("delete-button");
+
+    deleteButton.addEventListener("click", function () {
+        listItem.remove();
+    });
+
+    listItem.appendChild(taskSpan);
+    listItem.appendChild(deleteButton);
     todoList.appendChild(listItem);
+
     todoInput.value = "";
 }
 
